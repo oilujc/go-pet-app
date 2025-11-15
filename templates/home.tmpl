@@ -1,0 +1,45 @@
+{{ define "home" }}
+{{ template "header"}}
+
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h2>Lista de mascotas</h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ range . }}
+                        <tr>
+                            <th scope="row">{{ .Id }}</th>
+                            <td>{{ .Name }}</td>
+                            <td>{{ .PetType }}</td>
+                            <td>
+                                <!-- Aquí puedes agregar botones o enlaces para acciones como editar o eliminar -->
+                                <a href="/edit/{{ .Id }}" class="btn btn-sm btn-primary">Editar</a>
+                                <a href="/delete/{{ .Id }}" class="btn btn-sm btn-danger">Eliminar</a>
+                            </td>
+                        </tr>
+                        {{ else }}
+                        <tr>
+                            <td colspan="3" class="text-center">No hay mascotas registradas.</td>
+                        </tr>
+                        {{ end }}
+                    </tbody>
+                </table>
+            </div>
+    </div>
+
+{{ template "footer"}}
+{{ end }}

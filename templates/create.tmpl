@@ -1,0 +1,25 @@
+{{ define "create" }}
+{{ template "header"}}
+
+    <div class="container">
+        <h1> Agrega una nueva mascota</h1>
+        <form method="post" action="/create">
+            <div class="mb-3">
+                <label for="name" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="pet_type" class="form-label">Nombre</label>
+                <select name="pet_type" id="pet_type">
+                    <option value="dog">Perro</option>
+                    <option value="cat">Gato</option>
+                    <option value="other">Otro</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+    </div>
+   
+{{ template "footer"}}
+{{ end }}

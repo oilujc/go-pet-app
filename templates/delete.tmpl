@@ -1,0 +1,14 @@
+{{ define "delete" }}
+{{ template "header"}}
+
+    <div class="container">
+        <h1>Deseas eliminar esta mascota {{ .Name }}?</h1>
+        
+        <form method="post" action="/delete/{{ .Id }}">
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a href="/" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+   
+{{ template "footer"}}
+{{ end }}

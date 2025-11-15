@@ -1,0 +1,26 @@
+{{ define "edit" }}
+{{ template "header"}}
+
+    <div class="container">
+        <h1> Editar {{.Name}}</h1>
+        <form method="post" action="/edit/{{.Id}}">
+            <input type="hidden" name="id" value="{{.Id}}">
+            <div class="mb-3">
+                <label for="name" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{.Name}}" required>
+            </div>
+            <div class="mb-3">
+                <label for="pet_type" class="form-label">Nombre</label>
+                <select name="pet_type" id="pet_type">
+                    <option value="Dog" {{if eq .PetType "Dog"}}selected{{end}}>Perro</option>
+                    <option value="Cat" {{if eq .PetType "Cat"}}selected{{end}}>Gato</option>
+                    <option value="Other" {{if eq .PetType "Other"}}selected{{end}}>Otro</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+    </div>
+   
+{{ template "footer"}}
+{{ end }}
